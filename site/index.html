@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T333 — OCS Substrate &amp; KickLang Meta-Framework</title>
+  <meta name="description" content="T333 is the implementation-neutral normative substrate for the Orion Collective System (OCS) and KickLang meta-framework: typed runtime kernel, JSON Schema 2020-12 contracts, 19 neutral roles, TAS lifecycle, and a consent-gated learning loop.">
+  <meta property="og:title" content="T333 — OCS Substrate &amp; KickLang Meta-Framework">
+  <meta property="og:description" content="Normative runtime kernel, KickLang ⫻ protocol, TAS lifecycle, 19 canonical roles, and consent-gated learning loop for multi-agent Spaces.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('t333-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">⫻</span>
+        <span>T333</span>
+        <span class="brand-meta">canon 2.3.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#canon" class="nav-link">Canon &amp; TAS</a>
+        <a href="#roles" class="nav-link">Roles</a>
+        <a href="#learning-loop" class="nav-link">Learning Loop</a>
+        <a href="#spaces" class="nav-link">Spaces</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark reading mode" aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <a href="https://github.com/deniskropp/t333" class="repo-link" id="header-github-link" target="_blank" rel="noopener noreferrer" aria-label="Open deniskropp/t333 on GitHub">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#architecture" class="nav-link">Architecture</a>
+      <a href="#canon" class="nav-link">Canon &amp; TAS</a>
+      <a href="#roles" class="nav-link">Roles</a>
+      <a href="#learning-loop" class="nav-link">Learning Loop</a>
+      <a href="#spaces" class="nav-link">Spaces &amp; ADRs</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker hero-kicker">
+            <span>CANON 2.3.0</span>
+            <span class="hero-kicker-sep" aria-hidden="true">·</span>
+            <span>MAIN 2.4.0-DRAFT</span>
+            <span class="hero-kicker-sep" aria-hidden="true">·</span>
+            <span>IMPLEMENTATION-NEUTRAL SUBSTRATE</span>
+          </p>
+
+          <h1 class="hero-title">The normative cognitive substrate for multi-agent Spaces.</h1>
+
+          <p class="hero-summary">
+            T333 defines the foundational layer for the Orion Collective System (OCS) and KickLang meta-framework: structured <span class="inline-code">⫻</span> sectioned protocols, JSON Schema 2020-12 runtime contracts, an abstract Task-Agnostic Steps (TAS) lifecycle, and a consent-gated learning loop — cleanly separated from concrete personas, models, and storage bindings.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#architecture" class="btn btn-primary" id="cta-architecture">Explore Architecture</a>
+            <a href="#canon" class="btn btn-secondary" id="cta-canon">Inspect Canon</a>
+            <a href="https://github.com/deniskropp/t333" class="btn btn-ghost" id="cta-github" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+          </div>
+
+          <div class="spec-ledger" aria-label="Repository specification summary">
+            <div class="ledger-cell">
+              <span class="ledger-num">19</span>
+              <span class="ledger-label">Normative Roles</span>
+              <span class="ledger-path">canon/roles.yaml</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-num">10</span>
+              <span class="ledger-label">JSON Schemas</span>
+              <span class="ledger-path">Draft 2020-12</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-num">7</span>
+              <span class="ledger-label">Accepted ADRs</span>
+              <span class="ledger-path">0001–0007</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-num">5</span>
+              <span class="ledger-label">Kernel Molecules</span>
+              <span class="ledger-path">molecules/</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive KickLang Specimen Switcher -->
+        <aside class="specimen-plate" aria-label="KickLang code specimen viewer">
+          <div class="specimen-top">
+            <span class="specimen-label">⫻ KickLang Specimen</span>
+            <button type="button" class="copy-btn" id="specimen-copy" aria-label="Copy active specimen code">
+              <span id="specimen-copy-text">Copy</span>
+            </button>
+          </div>
+
+          <div class="specimen-tabs" role="tablist" aria-label="Choose a KickLang specimen" id="specimen-tabs">
+            <button type="button" role="tab" class="specimen-tab" id="tab-spec-init" data-specimen="init" aria-selected="true" aria-controls="specimen-panel">Space Init</button>
+            <button type="button" role="tab" class="specimen-tab" id="tab-spec-kernel" data-specimen="kernel" aria-selected="false" aria-controls="specimen-panel">Runtime Kernel</button>
+            <button type="button" role="tab" class="specimen-tab" id="tab-spec-tas" data-specimen="tas" aria-selected="false" aria-controls="specimen-panel">TAS Lifecycle</button>
+            <button type="button" role="tab" class="specimen-tab" id="tab-spec-consent" data-specimen="consent" aria-selected="false" aria-controls="specimen-panel">Consent Gate</button>
+          </div>
+
+          <div id="specimen-panel" role="tabpanel" aria-labelledby="tab-spec-init">
+            <pre class="code-block specimen-pre"><code id="specimen-code"></code></pre>
+          </div>
+
+          <div class="specimen-footer">
+            <span id="specimen-caption">HelioDeck bootstrap directives</span>
+            <a id="specimen-source" class="specimen-source-link" href="https://github.com/deniskropp/t333/blob/main/examples/HelioDeck-space-init.md" target="_blank" rel="noopener noreferrer">examples/HelioDeck-space-init.md ↗</a>
+          </div>
+          <span class="sr-only" id="copy-announcer" aria-live="polite"></span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: 5-Layer OCS Node Architecture -->
+    <section id="architecture" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker kicker-accent">01 · OCS Node Architecture</p>
+          <h2>Five layers separating neutral contracts from concrete execution.</h2>
+          <p class="section-lead">
+            Only <span class="inline-code">canon/</span> is normative. Everything above defines expressive protocol notation and operational Spaces; everything below binds abstract interfaces to Python, C++/QML, storage backends, or LLM providers without leaking vendor assumptions into the kernel.
+          </p>
+        </div>
+
+        <div class="arch-layout">
+          <div class="arch-stack" role="tablist" aria-orientation="vertical" aria-label="OCS Node architectural layers" id="arch-layers">
+            <button type="button" role="tab" class="arch-layer" id="layer-tab-05" data-layer="05" aria-selected="false" aria-controls="arch-detail">
+              <span class="layer-idx">05</span>
+              <span>
+                <span class="layer-title">Spaces &amp; Flows</span>
+                <span class="layer-sub">examples/*-space-init.md · templates/</span>
+              </span>
+              <span class="layer-scope">Instance</span>
+            </button>
+
+            <button type="button" role="tab" class="arch-layer" id="layer-tab-04" data-layer="04" aria-selected="false" aria-controls="arch-detail">
+              <span class="layer-idx">04</span>
+              <span>
+                <span class="layer-title">OCS Protocol Surface</span>
+                <span class="layer-sub">⫻cmd/ · ⫻data/ · ⫻logic/ · ⫻flow/ · ⫻team/</span>
+              </span>
+              <span class="layer-scope">Informative</span>
+            </button>
+
+            <button type="button" role="tab" class="arch-layer" id="layer-tab-03" data-layer="03" aria-selected="false" aria-controls="arch-detail">
+              <span class="layer-idx">03</span>
+              <span>
+                <span class="layer-title">Kernel Molecules</span>
+                <span class="layer-sub">molecules/*.kl.md (5 contract units)</span>
+              </span>
+              <span class="layer-scope">Registry</span>
+            </button>
+
+            <button type="button" role="tab" class="arch-layer" id="layer-tab-02" data-layer="02" aria-selected="true" aria-controls="arch-detail">
+              <span class="layer-idx">02</span>
+              <span>
+                <span class="layer-title">Normative Kernel</span>
+                <span class="layer-sub">canon/runtime.kl · tas.kl · learning.kl · roles.yaml · schemas/</span>
+              </span>
+              <span class="layer-scope layer-scope-normative">Normative</span>
+            </button>
+
+            <button type="button" role="tab" class="arch-layer" id="layer-tab-01" data-layer="01" aria-selected="false" aria-controls="arch-detail">
+              <span class="layer-idx">01</span>
+              <span>
+                <span class="layer-title">Concrete Bindings</span>
+                <span class="layer-sub">examples/runtime-python/ · derived t20, t484</span>
+              </span>
+              <span class="layer-scope">Non-Canon</span>
+            </button>
+          </div>
+
+          <article class="arch-detail" id="arch-detail" role="tabpanel" aria-live="polite"></article>
+        </div>
+
+        <figure class="plate-figure">
+          <div class="plate-frame">
+            <img src="assets/substrate-plate.png" alt="Abstract architectural drafting plate showing concentric substrate layers, graphite structural axes, directed graph nodes, and vermilion and slate registration marks on warm alabaster paper." class="plate-img" width="1344" height="756" loading="lazy">
+          </div>
+          <figcaption class="plate-caption">
+            <strong>Fig. 01 — OCS Node Layered Architecture &amp; Normative Boundary</strong>
+            <span>Derived systems reference <span class="inline-code">t333 main</span> directly; extensions stay isolated inside <span class="inline-code">⫻x-tNNN/…</span>.</span>
+          </figcaption>
+        </figure>
+
+        <div class="conformance-header">
+          <h3>Five Normative Conformance Rules</h3>
+          <a href="https://github.com/deniskropp/t333/blob/main/canon/SPEC.md" class="kicker" target="_blank" rel="noopener noreferrer">canon/SPEC.md §6 ↗</a>
+        </div>
+        <div class="conformance-grid">
+          <div class="rule-item">
+            <span class="rule-num">01</span>
+            <h4>Schema Validity</h4>
+            <p>Serialized Plan, Task, TAS, Session, Artifact, and Consent instances satisfy JSON Schema Draft 2020-12.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">02</span>
+            <h4>DAG Semantics</h4>
+            <p>Unique <span class="inline-code">task_id</span>s; <span class="inline-code">requires</span> points only to existing tasks with no cycles; <span class="inline-code">task.role</span> ∈ <span class="inline-code">plan.roles</span>.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">03</span>
+            <h4>Runtime Assignment</h4>
+            <p><span class="inline-code">AssignAgent</span> guarantees a set <span class="inline-code">task.name</span> exists in <span class="inline-code">Session.agents</span>, or binds dynamically by role.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">04</span>
+            <h4>Result Discipline</h4>
+            <p>Every fallible operation returns <span class="inline-code">Result&lt;T, Error&gt;</span> — never bare error strings or ambiguous <span class="inline-code">null</span>.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">05</span>
+            <h4>Gated Re-Ingestion</h4>
+            <p>Since canon 2.3.0, learning outputs re-enter only via <span class="inline-code">ReIngest</span> with an approved <span class="inline-code">ConsentDecision</span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Canon Runtime, Schemas & TAS -->
+    <section id="canon" class="section section-tinted reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker kicker-accent">02 · Canon Runtime, Schemas &amp; TAS</p>
+          <h2>Typed primitives for decomposition, execution, and audit.</h2>
+          <p class="section-lead">
+            The kernel enforces storage-agnostic persistence through <span class="inline-code">ArtifactStore</span> (<span class="inline-code">AddArtifact</span> / <span class="inline-code">GetArtifact</span>), unifies model references via <span class="inline-code">model_id</span>, and bridges abstract Task-Agnostic Steps into executable DAG plans.
+          </p>
+        </div>
+
+        <!-- TAS Lifecycle Pipeline -->
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Task-Agnostic Steps (TAS) Lifecycle</h3>
+            <a href="https://github.com/deniskropp/t333/blob/main/canon/tas.kl" class="kicker" target="_blank" rel="noopener noreferrer">canon/tas.kl · ADR-0006 ↗</a>
+          </div>
+
+          <div class="tas-stages" role="tablist" aria-label="TAS lifecycle stages" id="tas-stages">
+            <button type="button" role="tab" class="tas-stage" id="tas-tab-obj" data-tas="obj" aria-selected="false" aria-controls="tas-detail">
+              <span class="tas-stage-arrow" aria-hidden="true">→</span>
+              <span class="tas-stage-num">Stage 01</span>
+              <span class="tas-stage-title">⫻data/obj</span>
+              <span class="tas-stage-sub">High-level goal &amp; inputs</span>
+            </button>
+            <button type="button" role="tab" class="tas-stage" id="tas-tab-extract" data-tas="extract" aria-selected="false" aria-controls="tas-detail">
+              <span class="tas-stage-arrow" aria-hidden="true">→</span>
+              <span class="tas-stage-num">Stage 02</span>
+              <span class="tas-stage-title">ExtractTAS</span>
+              <span class="tas-stage-sub">Raw steps (⫻data/tas)</span>
+            </button>
+            <button type="button" role="tab" class="tas-stage" id="tas-tab-purify" data-tas="purify" aria-selected="true" aria-controls="tas-detail">
+              <span class="tas-stage-arrow" aria-hidden="true">→</span>
+              <span class="tas-stage-num">Stage 03</span>
+              <span class="tas-stage-title">PurifyTAS</span>
+              <span class="tas-stage-sub">Deduplicated (⫻data/ptas)</span>
+            </button>
+            <button type="button" role="tab" class="tas-stage" id="tas-tab-plan" data-tas="plan" aria-selected="false" aria-controls="tas-detail">
+              <span class="tas-stage-num">Stage 04</span>
+              <span class="tas-stage-title">PlanFromTAS</span>
+              <span class="tas-stage-sub">Executable DAG (⫻data/spec)</span>
+            </button>
+          </div>
+
+          <div class="tas-detail-grid" id="tas-detail" role="tabpanel" aria-live="polite">
+            <div id="tas-stage-copy"></div>
+            <div>
+              <p class="detail-heading">Sample records from examples/sample-tas.json</p>
+              <div class="tas-samples">
+                <div class="tas-sample-row">
+                  <div class="tas-sample-head">
+                    <strong>Define Success Criteria</strong>
+                    <span class="tas-sample-cat">Planning</span>
+                  </div>
+                  <p>Establish clear, measurable indicators of completion that transcend domains and guide later review.</p>
+                </div>
+                <div class="tas-sample-row">
+                  <div class="tas-sample-head">
+                    <strong>Map Dependencies</strong>
+                    <span class="tas-sample-cat">Analysis</span>
+                  </div>
+                  <p>Identify which steps, resources and information depend on each other and record the ordering constraints.</p>
+                </div>
+              </div>
+              <p class="detail-heading" style="margin-top: 1rem;">Closed TASCategory Enum</p>
+              <div class="tas-categories" aria-label="TAS categories">
+                <span class="enum-tag">Init</span>
+                <span class="enum-tag">Analysis</span>
+                <span class="enum-tag">Planning</span>
+                <span class="enum-tag">Execution</span>
+                <span class="enum-tag">Refactoring</span>
+                <span class="enum-tag">Review</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schema & Contract Inspector -->
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>JSON Schema 2020-12 Contract Inspector</h3>
+            <span class="kicker">10 Schemas · canon/schemas/</span>
+          </div>
+
+          <div class="underline-tabs" role="tablist" aria-label="Canon schema groups" id="schema-tabs">
+            <button type="button" role="tab" class="underline-tab" id="schema-tab-result" data-schema="result" aria-selected="true" aria-controls="schema-panel">Result &amp; Error</button>
+            <button type="button" role="tab" class="underline-tab" id="schema-tab-plan" data-schema="plan" aria-selected="false" aria-controls="schema-panel">Plan, Task &amp; Role</button>
+            <button type="button" role="tab" class="underline-tab" id="schema-tab-session" data-schema="session" aria-selected="false" aria-controls="schema-panel">Artifact &amp; Session</button>
+            <button type="button" role="tab" class="underline-tab" id="schema-tab-context" data-schema="context" aria-selected="false" aria-controls="schema-panel">Context &amp; Output</button>
+            <button type="button" role="tab" class="underline-tab" id="schema-tab-tas" data-schema="tas" aria-selected="false" aria-controls="schema-panel">TAS</button>
+            <button type="button" role="tab" class="underline-tab" id="schema-tab-consent" data-schema="consent" aria-selected="false" aria-controls="schema-panel">Consent</button>
+          </div>
+
+          <div class="schema-panel" id="schema-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <!-- OCS Protocol Quick Reference -->
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>OCS Protocol Surface Quick Reference</h3>
+            <a href="https://github.com/deniskropp/t333/blob/main/docs/architecture/03-protocol.md" class="kicker" target="_blank" rel="noopener noreferrer">docs/architecture/03-protocol.md ↗</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Family</th>
+                  <th scope="col">Canonical Sections</th>
+                  <th scope="col">Role in Protocol</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="sigil">⫻cmd/</span></td>
+                  <td><span class="inline-code">exec</span>, <span class="inline-code">halt</span>, <span class="inline-code">mode</span>, <span class="inline-code">lang</span>, <span class="inline-code">broadcast</span></td>
+                  <td>Control directives: delegate agents/flows with flags (<span class="inline-code">sync</span>, <span class="inline-code">async</span>, <span class="inline-code">strict</span>, <span class="inline-code">collab</span>), halt (<span class="inline-code">error</span>, <span class="inline-code">ethics</span>, <span class="inline-code">manual</span>, <span class="inline-code">safety</span>), switch mode (<span class="inline-code">Strict</span>, <span class="inline-code">Creative</span>, <span class="inline-code">Fluid</span>, <span class="inline-code">Swarm</span>, <span class="inline-code">Silent</span>, <span class="inline-code">Audit</span>, <span class="inline-code">Predictive</span>, <span class="inline-code">Hybrid</span>), and signal events.</td>
+                </tr>
+                <tr>
+                  <td><span class="sigil">⫻data/</span></td>
+                  <td><span class="inline-code">obj</span>, <span class="inline-code">tas</span>, <span class="inline-code">ptas</span>, <span class="inline-code">spec</span>, <span class="inline-code">state</span>, <span class="inline-code">trace</span>, <span class="inline-code">insight</span>, <span class="inline-code">consent:request|decision</span></td>
+                  <td>Typed payload containers maintained across every Space: objectives, raw and purified steps, workflow specs, live state, immutable trace logs, insights, and consent records.</td>
+                </tr>
+                <tr>
+                  <td><span class="sigil">⫻logic/</span></td>
+                  <td><span class="inline-code">if</span>, <span class="inline-code">switch</span>, <span class="inline-code">loop</span>, <span class="inline-code">reconverge</span>, <span class="inline-code">learn:task|meta</span>, <span class="inline-code">consent</span>, <span class="inline-code">error</span>, <span class="inline-code">validate</span></td>
+                  <td>Branching, parallel reconvergence, reflective learning scopes, explicit consent gating before re-ingestion, and integrity/ethics validation hooks.</td>
+                </tr>
+                <tr>
+                  <td><span class="sigil">⫻rule/</span></td>
+                  <td><span class="inline-code">self-adaptation</span>, <span class="inline-code">transparency</span>, <span class="inline-code">fallback</span></td>
+                  <td>Meta-governance: reflective adaptation, auditable traces for every command, and control-ownership fallback routed to the <span class="inline-code">coordination</span> role.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="sigil-rule-note">
+            <strong>Sigil &amp; Lint Rule:</strong> Canonical section marker is strictly <span class="sigil">⫻</span> (U+2AFB) with <strong>no space</strong> before the type (<span class="inline-code">⫻type/scope:value</span>). Legacy markers and raw escape sequences fail CI in <span class="inline-code">tools/lint.py</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 19 Canonical Roles & Persona Neutrality -->
+    <section id="roles" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker kicker-accent">03 · Role Matrix &amp; Neutrality</p>
+          <h2>Nineteen functional roles — zero hard-coded personas.</h2>
+          <p class="section-lead">
+            In <span class="inline-code">canon/SPEC.md §3</span>, every normative sentence must remain true even if every persona is renamed. Toggle the non-canonical <span class="inline-code">ocs-classic</span> profile overlay to inspect how derived systems bind human-readable personas onto neutral canon role IDs.
+          </p>
+        </div>
+
+        <div class="roles-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter roles by category" id="role-filters">
+            <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">All (19)</button>
+            <button type="button" class="filter-btn" data-cat="flow" aria-pressed="false">Decomposition &amp; Flow</button>
+            <button type="button" class="filter-btn" data-cat="governance" aria-pressed="false">Governance &amp; Veto</button>
+            <button type="button" class="filter-btn" data-cat="engineering" aria-pressed="false">Engineering &amp; Design</button>
+            <button type="button" class="filter-btn" data-cat="memory" aria-pressed="false">Memory &amp; Coordination</button>
+          </div>
+
+          <div class="toolbar-right">
+            <label for="role-search" class="sr-only">Search canonical roles or personas</label>
+            <input type="search" id="role-search" class="search-input" placeholder="Filter by role, trigger, or persona…">
+            <button type="button" class="neutrality-switch" id="neutrality-toggle" aria-pressed="false" aria-label="Toggle ocs-classic persona bindings overlay">
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span id="neutrality-label">Canon Neutral</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="roles-meta-bar">
+          <span id="roles-count" aria-live="polite">Showing 19 of 19 canonical roles</span>
+          <span id="roles-mode-note">Source: <span class="inline-code">canon/roles.yaml</span> (strictly neutral — persona names excluded by <span class="inline-code">tools/lint.py</span>)</span>
+        </div>
+
+        <div class="roles-grid" id="roles-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Consent-Gated Learning Loop -->
+    <section id="learning-loop" class="section section-tinted reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker kicker-accent">04 · Canon 2.3.0 · ADR-0007</p>
+          <h2>A consent-gated learning loop that stays acyclic.</h2>
+          <p class="section-lead">
+            Nothing produced by reflection or meta-iteration may silently rewrite prompts or heuristics. Each round executes as an acyclic DAG, records explicit principal consent or role vetoes via <span class="inline-code">AddArtifact</span>, and passes approved outputs forward to <span class="inline-code">round_num + 1</span> exclusively through <span class="inline-code">ReIngest</span>.
+          </p>
+        </div>
+
+        <div class="loop-layout">
+          <div class="dag-frame" aria-label="Consent-gated learning loop DAG diagram">
+            <svg class="dag-svg" viewBox="0 0 1016 280" role="img" aria-labelledby="dag-svg-title dag-svg-desc">
+              <title id="dag-svg-title">Acyclic single-round plan of the consent-gated learning loop</title>
+              <desc id="dag-svg-desc">L1 Learning feeds ML1 Meta-learning, which feeds MI1 Meta-iteration. MI1 branches in parallel to V1 ethics-gate and V2 integrity-monitor. Both join into CG1 consent-gate, which feeds RI1 ReIngest. A dashed arc returns approved artifacts to round_num + 1.</desc>
+              <defs>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#848A95"/>
+                </marker>
+                <marker id="arrow-approved" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2D6A4F"/>
+                </marker>
+                <marker id="arrow-blocked" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#C84B31"/>
+                </marker>
+                <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2B5B84"/>
+                </marker>
+              </defs>
+
+              <!-- Edges -->
+              <path id="edge-l1-ml1" class="dag-edge" d="M 140 120 L 176 120" marker-end="url(#arrow-muted)"/>
+              <path id="edge-ml1-mi1" class="dag-edge" d="M 296 120 L 332 120" marker-end="url(#arrow-muted)"/>
+              <path id="edge-mi1-v1" class="dag-edge" d="M 484 104 L 510 104 L 510 68 L 534 68" marker-end="url(#arrow-muted)"/>
+              <path id="edge-mi1-v2" class="dag-edge" d="M 484 136 L 510 136 L 510 172 L 534 172" marker-end="url(#arrow-muted)"/>
+              <path id="edge-v1-cg1" class="dag-edge" d="M 672 68 L 698 68 L 698 104 L 720 104" marker-end="url(#arrow-muted)"/>
+              <path id="edge-v2-cg1" class="dag-edge" d="M 672 172 L 698 172 L 698 136 L 720 136" marker-end="url(#arrow-muted)"/>
+              <path id="edge-cg1-ri1" class="dag-edge" d="M 842 120 L 878 120" marker-end="url(#arrow-muted)"/>
+
+              <!-- Cross-round dashed feedback arc -->
+              <path id="edge-next-round" class="dag-edge dag-edge-dashed" d="M 937 158 L 937 232 Q 937 248 921 248 L 96 248 Q 80 248 80 232 L 80 160" marker-end="url(#arrow-slate)"/>
+              <text x="508" y="238" text-anchor="middle" class="dag-loop-label">Cross-round edge: ExecutionContext.round_num + 1 (never inside Task.requires)</text>
+
+              <!-- Nodes -->
+              <g id="node-L1" class="dag-node" transform="translate(20, 84)">
+                <rect width="120" height="72" rx="5"/>
+                <text x="12" y="21" class="node-id">L1</text>
+                <text x="12" y="40" class="node-title">Learning</text>
+                <text x="12" y="57" class="node-role">semantic-memory</text>
+              </g>
+
+              <g id="node-ML1" class="dag-node" transform="translate(176, 84)">
+                <rect width="120" height="72" rx="5"/>
+                <text x="12" y="21" class="node-id">ML1</text>
+                <text x="12" y="40" class="node-title">Meta-learning</text>
+                <text x="12" y="57" class="node-role">coordination</text>
+              </g>
+
+              <g id="node-MI1" class="dag-node" transform="translate(332, 84)">
+                <rect width="152" height="72" rx="5"/>
+                <text x="12" y="21" class="node-id">MI1</text>
+                <text x="12" y="40" class="node-title">Meta-iteration</text>
+                <text x="12" y="57" class="node-role">workflow-structuring</text>
+              </g>
+
+              <g id="node-V1" class="dag-node" transform="translate(534, 32)">
+                <rect width="138" height="72" rx="5"/>
+                <text x="12" y="21" class="node-id">V1 · VETO</text>
+                <text x="12" y="40" class="node-title">Ethics Check</text>
+                <text x="12" y="57" class="node-role">ethics-gate</text>
+              </g>
+
+              <g id="node-V2" class="dag-node" transform="translate(534, 136)">
+                <rect width="138" height="72" rx="5"/>
+                <text x="12" y="21" class="node-id">V2 · VETO</text>
+                <text x="12" y="40" class="node-title">Bias &amp; Integrity</text>
+                <text x="12" y="57" class="node-role">integrity-monitor</text>
+              </g>
+
+              <g id="node-CG1" class="dag-node" transform="translate(720, 84)">
+                <rect width="122" height="72" rx="5"/>
+                <text x="12" y="21" class="node-id">CG1 · GATE</text>
+                <text x="12" y="40" class="node-title">RequestConsent</text>
+                <text x="12" y="57" class="node-role">consent-gate</text>
+              </g>
+
+              <g id="node-RI1" class="dag-node" transform="translate(878, 84)">
+                <rect width="118" height="72" rx="5"/>
+                <text x="12" y="21" class="node-id">RI1 · APPLY</text>
+                <text x="12" y="40" class="node-title">ReIngest</text>
+                <text x="12" y="57" class="node-role">orchestration</text>
+              </g>
+            </svg>
+
+            <div class="dag-legend">
+              <span><span class="legend-dot" style="background: var(--slate);"></span>Executed / Candidate produced</span>
+              <span><span class="legend-dot" style="background: var(--sage);"></span>Approved &amp; Re-ingested</span>
+              <span><span class="legend-dot" style="background: var(--accent);"></span>Blocked / Vetoed / Contract violation</span>
+              <span><span class="legend-dot" style="background: var(--border-strong);"></span>Skipped / Nothing applied</span>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div>
+              <p class="detail-heading" style="margin-bottom: 0.7rem;">Simulate a Decision Outcome</p>
+              <div class="sim-scenarios" role="group" aria-label="Consent decision scenarios" id="consent-scenarios">
+                <button type="button" class="scenario-btn" data-scenario="approved" aria-pressed="true">
+                  <span class="scenario-tag">Outcome 01</span>
+                  <span class="scenario-name">Approved by Principal</span>
+                </button>
+                <button type="button" class="scenario-btn" data-scenario="rejected" aria-pressed="false">
+                  <span class="scenario-tag">Outcome 02</span>
+                  <span class="scenario-name">Rejected by Principal</span>
+                </button>
+                <button type="button" class="scenario-btn" data-scenario="vetoed" aria-pressed="false">
+                  <span class="scenario-tag">Outcome 03</span>
+                  <span class="scenario-name">Vetoed by ethics-gate</span>
+                </button>
+                <button type="button" class="scenario-btn" data-scenario="expired" aria-pressed="false">
+                  <span class="scenario-tag">Outcome 04</span>
+                  <span class="scenario-name">Silence / Timeout</span>
+                </button>
+                <button type="button" class="scenario-btn" data-scenario="agent_principal" aria-pressed="false">
+                  <span class="scenario-tag">Invalid 05</span>
+                  <span class="scenario-name">Agent Acts as Principal</span>
+                </button>
+                <button type="button" class="scenario-btn" data-scenario="hash_mismatch" aria-pressed="false">
+                  <span class="scenario-tag">Invalid 06</span>
+                  <span class="scenario-name">Candidate Hash Mismatch</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-output" id="sim-output" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Example Spaces, ADRs & Derived Systems -->
+    <section id="spaces" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker kicker-accent">05 · Reference Spaces, ADRs &amp; Ecosystem</p>
+          <h2>From abstract substrate to operational Spaces.</h2>
+          <p class="section-lead">
+            Spaces instantiate the substrate with concrete objectives, modes, and state containers. All examples live outside <span class="inline-code">canon/</span> and serve as templates for creative, technical, and recursive multi-agent labs.
+          </p>
+        </div>
+
+        <!-- Reference Spaces Switcher -->
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Reference Spaces</h3>
+            <span class="kicker">examples/*-init.md</span>
+          </div>
+
+          <div class="underline-tabs" role="tablist" aria-label="Choose a reference Space" id="space-tabs">
+            <button type="button" role="tab" class="underline-tab" id="space-tab-heliodeck" data-space="heliodeck" aria-selected="true" aria-controls="space-panel">HelioDeck</button>
+            <button type="button" role="tab" class="underline-tab" id="space-tab-aetherweave" data-space="aetherweave" aria-selected="false" aria-controls="space-panel">AetherWeave</button>
+            <button type="button" role="tab" class="underline-tab" id="space-tab-forgeweave" data-space="forgeweave" aria-selected="false" aria-controls="space-panel">ForgeWeave</button>
+            <button type="button" role="tab" class="underline-tab" id="space-tab-ran" data-space="ran" aria-selected="false" aria-controls="space-panel">RAN-Core</button>
+          </div>
+
+          <div class="space-layout" id="space-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <!-- 7 Accepted ADRs + 2.4.0-draft Predictive Evolution -->
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Architecture Decision Records</h3>
+            <a href="https://github.com/deniskropp/t333/tree/main/docs/adr" class="kicker" target="_blank" rel="noopener noreferrer">docs/adr/ ↗</a>
+          </div>
+
+          <div class="adr-evolution-grid">
+            <div class="adr-list">
+              <a class="adr-row" href="https://github.com/deniskropp/t333/blob/main/docs/adr/0001-canon-struktur.md" target="_blank" rel="noopener noreferrer">
+                <span class="adr-id">ADR-0001</span>
+                <span class="adr-title"><span class="inline-code">canon/</span> as the single normative layer</span>
+                <span class="adr-status">accepted</span>
+              </a>
+              <a class="adr-row" href="https://github.com/deniskropp/t333/blob/main/docs/adr/0002-result-error.md" target="_blank" rel="noopener noreferrer">
+                <span class="adr-id">ADR-0002</span>
+                <span class="adr-title">Result/Error instead of error strings and <span class="inline-code">null</span></span>
+                <span class="adr-status">accepted</span>
+              </a>
+              <a class="adr-row" href="https://github.com/deniskropp/t333/blob/main/docs/adr/0003-artifactstore.md" target="_blank" rel="noopener noreferrer">
+                <span class="adr-id">ADR-0003</span>
+                <span class="adr-title">Abstract ArtifactStore (<span class="inline-code">AddArtifact</span>/<span class="inline-code">GetArtifact</span>)</span>
+                <span class="adr-status">accepted</span>
+              </a>
+              <a class="adr-row" href="https://github.com/deniskropp/t333/blob/main/docs/adr/0004-task-name-optional.md" target="_blank" rel="noopener noreferrer">
+                <span class="adr-id">ADR-0004</span>
+                <span class="adr-title">Optional <span class="inline-code">Task.name</span> with runtime assignment</span>
+                <span class="adr-status">accepted</span>
+              </a>
+              <a class="adr-row" href="https://github.com/deniskropp/t333/blob/main/docs/adr/0005-referenz-auf-main.md" target="_blank" rel="noopener noreferrer">
+                <span class="adr-id">ADR-0005</span>
+                <span class="adr-title">Derived repos reference t333 <span class="inline-code">main</span> directly</span>
+                <span class="adr-status">accepted</span>
+              </a>
+              <a class="adr-row" href="https://github.com/deniskropp/t333/blob/main/docs/adr/0006-tas-herkunft.md" target="_blank" rel="noopener noreferrer">
+                <span class="adr-id">ADR-0006</span>
+                <span class="adr-title">TAS as canon concept (origin: t20)</span>
+                <span class="adr-status">accepted</span>
+              </a>
+              <a class="adr-row" href="https://github.com/deniskropp/t333/blob/main/docs/adr/0007-consent-lernschleife.md" target="_blank" rel="noopener noreferrer">
+                <span class="adr-id">ADR-0007</span>
+                <span class="adr-title">Consent-gated learning loop (canon 2.3.0)</span>
+                <span class="adr-status">accepted</span>
+              </a>
+            </div>
+
+            <aside class="draft-callout">
+              <p class="kicker">2.4.0-draft · Advisory Horizon</p>
+              <h4>Predictive Evolution Playbook</h4>
+              <p>On <span class="inline-code">main</span>, <span class="inline-code">canon/VERSION</span> tracks <span class="inline-code">2.4.0-draft</span> while advisory multi-horizon forecasting runs under <span class="inline-code">⫻cmd/mode:Predictive</span>.</p>
+              <ul class="draft-list">
+                <li>• Forecasts remain advisory and PR-gated.</li>
+                <li>• Medium horizon extensions live under <span class="inline-code">⫻x-t333/predictive/</span>.</li>
+                <li>• Derived insights still pass through <span class="inline-code">ReIngest</span> (ADR-0007).</li>
+              </ul>
+              <a href="https://github.com/deniskropp/t333/blob/main/docs/playbooks/playbook-t333-predictive-evolution-v1.0.md" class="specimen-source-link" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--slate);" target="_blank" rel="noopener noreferrer">Read Playbook v1.0 ↗</a>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Derived Systems & Local Validation -->
+        <div class="subsection">
+          <div class="derived-grid">
+            <div>
+              <p class="kicker" style="margin-bottom: 0.5rem;">Derived Systems &amp; Extensions</p>
+              <h3 style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 500; margin-bottom: 0.6rem;">One valid <span class="inline-code">main</span> branch, zero manifest pinning.</h3>
+              <p style="font-size: 0.94rem;">
+                Derived systems in the tXXX ecosystem reference <span class="inline-code">t333 main</span> directly. System-specific extensions stay isolated inside <span class="inline-code">⫻x-tNNN/…</span> (such as <span class="inline-code">⫻x-t484/display</span>) and enter the core only through reviewed pull requests.
+              </p>
+              <div class="system-chips" aria-label="Derived tXXX systems">
+                <span class="sys-chip">t20</span>
+                <span class="sys-chip">t138</span>
+                <span class="sys-chip">t141</span>
+                <span class="sys-chip">t324</span>
+                <span class="sys-chip">t450</span>
+                <span class="sys-chip">t484</span>
+              </div>
+            </div>
+
+            <div class="schema-code-wrap">
+              <div class="schema-code-head">
+                <span>.github/workflows/canon.yml — local verification</span>
+                <span>Python 3.12</span>
+              </div>
+              <pre class="code-block"><code><span class="tok-comment"># Install validator &amp; linter dependencies</span>
+pip install <span class="tok-str">"jsonschema&gt;=4.18"</span> pyyaml
+
+<span class="tok-comment"># Validate schemas, positive samples &amp; negative fixtures</span>
+python tools/validate.py
+
+<span class="tok-comment"># Enforce ⫻ sigil notation, neutrality &amp; role/profile sync</span>
+python tools/lint.py</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand"><span class="sigil">⫻</span> T333 — OCS Substrate</p>
+          <p class="footer-copy">
+            Foundational substrate for the Orion Collective System and KickLang meta-framework. Built for traceability, neutrality, ethical oversight (<span class="inline-code">ethics-gate</span>), and consent-gated evolution.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Normative Reference</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/deniskropp/t333/blob/main/canon/SPEC.md" target="_blank" rel="noopener noreferrer">canon/SPEC.md ↗</a></li>
+            <li><a href="https://github.com/deniskropp/t333/blob/main/canon/runtime.kl" target="_blank" rel="noopener noreferrer">canon/runtime.kl ↗</a></li>
+            <li><a href="https://github.com/deniskropp/t333/blob/main/canon/tas.kl" target="_blank" rel="noopener noreferrer">canon/tas.kl ↗</a></li>
+            <li><a href="https://github.com/deniskropp/t333/blob/main/canon/learning.kl" target="_blank" rel="noopener noreferrer">canon/learning.kl ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Repository</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/deniskropp/t333" target="_blank" rel="noopener noreferrer">deniskropp/t333 ↗</a></li>
+            <li><a href="https://github.com/deniskropp/t333/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md ↗</a></li>
+            <li><a href="https://github.com/deniskropp/t333/tree/main/docs/adr" target="_blank" rel="noopener noreferrer">Architecture Decision Records ↗</a></li>
+            <li><a href="https://github.com/deniskropp/t333/blob/main/visualizations/ocs-kg-explorer.html" target="_blank" rel="noopener noreferrer">ocs-kg-explorer.html ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Release tag: canon-v2.3.0 (2026-10-26) · main: 2.4.0-draft</span>
+        <span>Sigil: ⫻ (U+2AFB) · Static site source: /site</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
